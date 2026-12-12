@@ -1,0 +1,29 @@
+[project]
+name = "thonny-streamlit"
+version = "0.1.0"
+description = "Thonny plugin: run and stop Streamlit apps from the IDE"
+readme = "README.md"
+authors = [
+    { name = "Geoff Matheson", email = "geoff.matheson@education.vic.gov.au" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "thonny>=5.0",
+]
+
+[build-system]
+requires = ["uv_build>=0.9.7,<0.10.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+test = [
+    "pytest>=8.4.0",
+]
+
+[tool.uv.build-backend]
+module-name = "thonnycontrib.streamlit_runner"
+module-root = "src"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
