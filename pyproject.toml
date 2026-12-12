@@ -1,5 +1,5 @@
 [project]
-name = "thonny-streamlit"
+name = "thonny-streamlit-runner"
 version = "0.1.0"
 description = "Thonny plugin: run and stop Streamlit apps from the IDE"
 readme = "README.md"

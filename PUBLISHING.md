@@ -4,17 +4,17 @@ CI (`/root/thonny-streamlit/.github/workflows/publish.yml`) builds and publishes
 
 ## One-time setup
 
-1. **Create the GitHub repo** `mrmatho/thonny-streamlit` and push this project to `main`.
+1. **Push this project to the GitHub repo** `mrmatho/thonny-streamlit-runner` `main` branch (done).
    Confirm the `Tests` workflow passes.
 2. **Create a GitHub environment** named `pypi`: repo → Settings → Environments → New environment. (Optional: require manual approval.)
 3. **Register a Trusted Publisher on PyPI**: https://pypi.org/manage/account/publishing/ → "Add a new pending publisher":
-   - PyPI project name: `thonny-streamlit`
+   - PyPI project name: `thonny-streamlit-runner`
    - Owner: `mrmatho`
-   - Repository: `thonny-streamlit`
+   - Repository: `thonny-streamlit-runner`
    - Workflow name: `publish.yml`
    - Environment name: `pypi`
    (A "pending" publisher lets the first release create the project.)
-4. **Check the name is free** on PyPI (https://pypi.org/project/thonny-streamlit/).
+4. **Check the name is free** on PyPI (https://pypi.org/project/thonny-streamlit-runner/).
 5. Optionally generate `uv.lock` (`uv lock`) and commit it, as in thonny-html-highlight.
 
 ## Per release

@@ -1,4 +1,4 @@
-# thonny-streamlit
+# thonny-streamlit-runner
 
 Run and stop [Streamlit](https://streamlit.io) apps from the [Thonny](https://thonny.org) IDE.
 
@@ -14,7 +14,7 @@ Debugging support is planned.
 
 ## Installation
 
-Install via **Tools → Manage packages…** (`thonny-streamlit`), or `pip install thonny-streamlit`, then restart Thonny. Also install `streamlit` into Thonny's interpreter.
+Install via **Tools → Manage packages…** (`thonny-streamlit-runner`), or `pip install thonny-streamlit-runner`, then restart Thonny. Also install `streamlit` into Thonny's interpreter.
 
 ## Development
 
