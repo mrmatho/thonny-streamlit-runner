@@ -131,6 +131,7 @@ def load_plugin() -> None:
         run_streamlit,
         default_sequence="<Control-F5>",
         group=40,
+        image="run-current-script",
         caption="Streamlit",
         include_in_toolbar=True,
     )
@@ -141,6 +142,7 @@ def load_plugin() -> None:
         stop_streamlit,
         tester=_is_running,
         group=40,
+        image="stop",
         caption="Stop Streamlit",
         include_in_toolbar=True,
     )
