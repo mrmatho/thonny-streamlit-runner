@@ -131,6 +131,7 @@ def load_plugin() -> None:
         run_streamlit,
         default_sequence="<Control-F5>",
         group=40,
+        caption="Streamlit",
         include_in_toolbar=True,
     )
     wb.add_command(
@@ -140,6 +141,7 @@ def load_plugin() -> None:
         stop_streamlit,
         tester=_is_running,
         group=40,
+        caption="Stop Streamlit",
         include_in_toolbar=True,
     )
     wb.bind("WorkbenchClose", lambda e: stop_streamlit(), True)
