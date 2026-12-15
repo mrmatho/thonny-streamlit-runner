@@ -6,6 +6,7 @@ and a "Streamlit" view that shows the server's output.
 from __future__ import annotations
 
 import os
+import re
 import tkinter as tk
 from tkinter import messagebox, ttk
 
@@ -13,22 +14,42 @@ from .process import StreamlitProcess, build_command
 
 _VIEW_ID = "StreamlitView"
 _state: dict = {}
+_ERROR_LEVEL = re.compile(r"\b(?:ERROR|CRITICAL)\b", re.IGNORECASE)
+_PYTHON_EXCEPTION = re.compile(
+    r"\b[A-Za-z_]\w*(?:Error|Exception|Interrupt|Exit|Iteration):"
+)
 
 
 class StreamlitView(ttk.Frame):
     def __init__(self, master):
         super().__init__(master)
         self.text = tk.Text(self, state="disabled", wrap="word", height=10)
+        self.text.tag_configure("error", foreground="red")
         scroll = ttk.Scrollbar(self, command=self.text.yview)
         self.text.configure(yscrollcommand=scroll.set)
         scroll.pack(side="right", fill="y")
         self.text.pack(side="left", fill="both", expand=True)
+        self._in_traceback = False
 
     def append(self, line: str) -> None:
+        if "Traceback (most recent call last):" in line:
+            self._in_traceback = True
+
+        is_error = (
+            self._in_traceback
+            or _ERROR_LEVEL.search(line)
+            or _PYTHON_EXCEPTION.search(line)
+        )
         self.text.configure(state="normal")
-        self.text.insert("end", line)
+        if is_error:
+            self.text.insert("end", line, "error")
+        else:
+            self.text.insert("end", line)
         self.text.see("end")
         self.text.configure(state="disabled")
+
+        if self._in_traceback and _PYTHON_EXCEPTION.search(line):
+            self._in_traceback = False
 
 
 def _python_executable() -> str | None:

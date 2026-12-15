@@ -6,7 +6,7 @@ Run and stop [Streamlit](https://streamlit.io) apps from the [Thonny](https://th
 
 - **Run → Run current script with Streamlit** (`Ctrl+F5`, also on the toolbar)
 - **Run → Stop Streamlit**
-- A **Streamlit** view showing the server's output
+- A **Streamlit** view showing the server's output, with errors highlighted in red
 - Uses the interpreter selected in Thonny, so Streamlit must be installed there
 - Server is stopped when Thonny closes
 
